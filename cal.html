@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#1e3c72,#2a5298);
+    }
+
+    .container{
+        background:white;
+        padding:40px;
+        width:350px;
+        border-radius:20px;
+        box-shadow:0 15px 40px rgba(0,0,0,0.2);
+        text-align:center;
+        /* height: 90%; */
+        overflow: auto;
+    }
+
+    h1{
+        margin-bottom:20px;
+        color:#1e3c72;
+    }
+
+    .input-group{
+        margin-bottom:15px;
+        text-align:left;
+    }
+
+    label{
+        font-weight:600;
+        font-size:14px;
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        border-radius:8px;
+        border:1px solid #ccc;
+        font-size:14px;
+        outline:none;
+        transition:0.3s;
+    }
+
+    input:focus{
+        border-color:#2a5298;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#1e3c72;
+        color:white;
+        font-size:16px;
+        cursor:pointer;
+        margin-top:10px;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#2a5298;
+    }
+
+    .result{
+        margin-top:20px;
+        font-weight:bold;
+        font-size:16px;
+    }
+
+    /* Bonus Circular Progress */
+    .circle-container{
+        margin-top:25px;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .circle{
+        width:150px;
+        height:150px;
+        border-radius:50%;
+        background:conic-gradient(#2a5298 0deg, #e6e6e6 0deg);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        position:relative;
+    }
+
+    .circle::before{
+        content:"";
+        position:absolute;
+        width:120px;
+        height:120px;
+        background:white;
+        border-radius:50%;
+    }
+
+    .circle span{
+        position:relative;
+        font-size:22px;
+        font-weight:bold;
+        color:#1e3c72;
+        transition: 0.5s;
+    }
+
+    .category{
+        margin-top:10px;
+        font-size:14px;
+        font-weight:600;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>BMI Calculator</h1>
+
+    <div class="input-group">
+        <label>Height (cm)</label>
+        <input type="number" id="height" placeholder="Enter height">
+    </div>
+
+    <div class="input-group">
+        <label>Weight (kg)</label>
+        <input type="number" id="weight" placeholder="Enter weight">
+    </div>
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <div class="circle-container">
+        <div class="circle" id="circle">
+            <span id="bmiValue">0</span>
+        </div>
+    </div>
+
+    <div class="result" id="resultText"></div>
+    <div class="category" id="categoryText"></div>
+
+</div>
+
+<script>
+
+function calculateBMI(){
+
+    let height = document.getElementById("height").value;
+    let weight = document.getElementById("weight").value;
+
+    if(height === "" || weight === ""){
+        alert("Please enter height and weight");
+        return;
+    }
+
+    height = height / 100; 
+    let bmi = (weight / (height * height)).toFixed(1);
+
+    document.getElementById("bmiValue").innerText = bmi;
+    document.getElementById("resultText").innerText = "Your BMI is " + bmi;
+
+    let category = "";
+    let color = "";
+    let degree = (bmi / 40) * 360; // max scale 40 BMI
+
+    if(bmi < 18.5){
+        category = "Underweight";
+        color = "#00bcd4";
+    }
+    else if(bmi < 24.9){
+        category = "Normal Weight";
+        color = "#4caf50";
+    }
+    else if(bmi < 29.9){
+        category = "Overweight";
+        color = "#ff9800";
+    }
+    else{
+        category = "Obese";
+        color = "#f44336";
+    }
+
+    document.getElementById("categoryText").innerText = category;
+    document.getElementById("categoryText").style.color = color;
+
+    document.getElementById("circle").style.background =
+        `conic-gradient(${color} ${degree}deg, #e6e6e6 ${degree}deg)`;
+}
+
+</script>
+
+</body>
+</html>
